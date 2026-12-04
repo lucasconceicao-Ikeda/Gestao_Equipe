@@ -1,0 +1,6 @@
+# Versões fixas. Django 5.2 é a versão LTS (suporte de segurança até 30/04/2028).
+# Após instalar, rode "pip freeze" e atualize este arquivo com as dependências do Django.
+asgiref==3.13.0
+Django==5.2.19
+sqlparse==0.6.1
+tzdata==2026.6

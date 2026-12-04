@@ -1,0 +1,3 @@
+# Evita conflitos de fim de linha entre Windows e outros sistemas
+* text=auto
+*.sqlite3 binary
