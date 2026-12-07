@@ -1,0 +1,4 @@
+# Ferramentas de desenvolvimento (não vão para o servidor de produção).
+# Instalar com: pip install -r requirements-dev.txt
+-r requirements.txt
+ruff==0.16.6
