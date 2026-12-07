@@ -3,7 +3,7 @@ Configurações do projeto (esqueleto da T0, passos 1 a 3).
 
 Segredos e opções de ambiente vêm de variáveis de ambiente ou do arquivo .env
 (veja .env.example). Nada sensível fica fixo no código.
-O restante (idioma, fuso, sessão, usuário personalizado) entra nos passos 4 e 5.
+Idioma, fuso, sessão e usuário personalizado: T0, passos 4 e 5.
 """
 import os
 from pathlib import Path
@@ -101,10 +101,18 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-LANGUAGE_CODE = "en-us"
-TIME_ZONE = "UTC"
+LANGUAGE_CODE = "pt-br"
+TIME_ZONE = "America/Sao_Paulo"
 USE_I18N = True
 USE_TZ = True
+
+# Usuário personalizado (SPEC.md, seção 6). Deve ser definido antes da primeira migração.
+AUTH_USER_MODEL = "accounts.User"
+
+# Sessão: expira após 8 horas de inatividade (RN-12). A sessão é renovada a cada
+# requisição; o tempo vira configuração do ADM na tarefa T4.
+SESSION_COOKIE_AGE = 8 * 60 * 60
+SESSION_SAVE_EVERY_REQUEST = True
 
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
