@@ -13,22 +13,31 @@ Sistema web interno de gestão de equipe (15 a 25 usuários), hospedado em servi
 - Templates Django + JavaScript simples no navegador; gráficos com biblioteca JS (Chart.js/Plotly e uma lib de Gantt), sem framework de frontend pesado
 - Sem dependências que precisem de internet em produção (rede interna)
 
-## Comandos (confirmar e ajustar quando o esqueleto existir)
+## Comandos
 
-```
-python -m venv .venv && .venv\Scripts\activate     # Windows
+Execute no PowerShell, a partir da raiz do repositório. Primeiro crie e ative o ambiente virtual; instale as dependências nele:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+Copy-Item .env.example .env
+# Preencha DJANGO_SECRET_KEY e use DJANGO_DEBUG=1 somente no desenvolvimento.
+python -c "from django.core.management.utils import get_random_secret_key as k; print(k())"
+python manage.py check
 python manage.py migrate
-python manage.py seed_demo      # dados de exemplo (a criar)
+python manage.py seed_demo
 python manage.py runserver
 python manage.py test
 ```
 
-Antes de abrir um PR: testes passando e formatador/linter do projeto sem erros.
+Se a ativação for bloqueada pelo PowerShell, execute `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` e tente novamente. O comando `seed_demo` só funciona com `DJANGO_DEBUG=1`; a senha fictícia padrão é `Demo@12345`, e pode ser alterada com `--senha`. Use `--redefinir-senhas` somente quando também quiser trocar as senhas das contas de demonstração já existentes.
 
-## Estrutura (proposta)
+Antes de abrir um PR: execute `python manage.py test`; quando o linter/formatador do projeto estiver configurado, execute também a verificação de qualidade correspondente.
 
-Apps Django separados por módulo: `accounts` (login, perfis), `registry` (projetos, áreas, atividades, configurações), `timesheet` (lançamentos e ausências), `planning` (metas e entregas), `dashboard`, `operations` (backup, auditoria). Regras de negócio ficam em funções/serviços testáveis, **não** dentro de views ou templates.
+## Estrutura
+
+Apps Django separados por módulo: `accounts` (login, perfis), `registry` (projetos, áreas, atividades, configurações), `timesheet` (lançamentos e ausências), `planning` (metas e entregas), `dashboard` e `operations` (backup, auditoria). Regras de negócio ficam em funções/serviços testáveis, **não** dentro de views ou templates.
 
 ## Regras que NUNCA devem ser quebradas
 
