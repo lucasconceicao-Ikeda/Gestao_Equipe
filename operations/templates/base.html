@@ -1,0 +1,27 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Gestão de Equipe{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="topbar">
+    <strong class="brand">Gestão de Equipe</strong>
+    {# Os links reais entram nas tarefas das respectivas telas. #}
+    <nav class="menu" aria-label="Principal">
+      <a href="#"{% if menu_ativo == "lancamentos" %} class="ativo" aria-current="page"{% endif %}>Lançamentos</a>
+      <a href="#"{% if menu_ativo == "dashboard" %} class="ativo" aria-current="page"{% endif %}>Dashboard</a>
+      {# T1: este item passa a aparecer somente para ADM. #}
+      <a href="#"{% if menu_ativo == "cadastros" %} class="ativo" aria-current="page"{% endif %}>Cadastros (ADM)</a>
+    </nav>
+    {# T1: botão Sair e tela de login. #}
+    <div class="usuario">{% if user.is_authenticated %}<span>{{ user.get_username }}</span>{% endif %}</div>
+  </header>
+  <main id="conteudo" class="conteudo">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

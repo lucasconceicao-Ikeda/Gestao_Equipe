@@ -5,6 +5,7 @@ Segredos e opções de ambiente vêm de variáveis de ambiente ou do arquivo .en
 (veja .env.example). Nada sensível fica fixo no código.
 Idioma, fuso, sessão e usuário personalizado: T0, passos 4 e 5.
 """
+
 import os
 from pathlib import Path
 
@@ -32,14 +33,11 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
 if not SECRET_KEY:
     raise ImproperlyConfigured(
-        "Defina DJANGO_SECRET_KEY no ambiente ou no arquivo .env "
-        "(copie .env.example para .env)."
+        "Defina DJANGO_SECRET_KEY no ambiente ou no arquivo .env (copie .env.example para .env)."
     )
 
 ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",")
-    if host.strip()
+    host.strip() for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",") if host.strip()
 ]
 
 INSTALLED_APPS = [
