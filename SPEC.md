@@ -112,3 +112,6 @@ Fontes dos gráficos: esforço = soma das frações (RN-02); "dias com atividade
 | 4 | Lançamento em fim de semana/feriado? | Permitir (sem calendário de feriados na v1) |
 | 5 | Idioma do código: nomes em português ou inglês? | Código e banco em inglês; telas e documentação em português |
 | 6 | Onde hospedar o repositório Git? | A definir com a TI |
+| 7 | O Modo reunião do dashboard faz parte do projeto? | Adiado: fora da v1 até a equipe decidir se ele entra. Se entrar, proposta: tela cheia, sem menu nem edição, um bloco do dashboard por vez, com botões Anterior/Próximo, respeitando os filtros escolhidos antes de entrar |
+| 8 | O painel do ADM com pendências de lançamento entra na v1? | Fora da v1: o sistema é visão geral da equipe, não controle de jornada. Se entrar depois, será uma seção própria só para ADM, listando dias de segunda a sexta sem lançamento e sem ausência, por funcionário |
+| 9 | Quais são os status do projeto e como se relacionam com o arquivamento? | Status: Planejado, Em andamento e Concluído. "Arquivado" é um indicador separado do status (RN-09): o projeto arquivado aparece em cinza com o selo "Arquivado" e mantém o status que tinha |
